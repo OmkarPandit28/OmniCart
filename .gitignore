@@ -1,11 +1,39 @@
+# Dependencies
 node_modules/
+
+# Build outputs
 dist/
 target/
+build/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+application-local.properties
+
+# Backup files
+*.backup
+*.pre-vite8
+*.bak
+
+# IDE configuration
 .idea/
 .vscode/
 *.iml
-.env
-.env.local
-application-local.properties
+
+# Logs
 *.log
+
+# Operating system
 .DS_Store
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.jks
+
+# Temporary files
+*.tmp
+*.swp

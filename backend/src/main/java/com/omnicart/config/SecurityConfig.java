@@ -53,7 +53,7 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.PUT, "/api/products/**", "/api/categories/**").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.DELETE, "/api/products/**", "/api/categories/**", "/api/sales/**").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.PATCH, "/api/inventory/**").hasRole("ADMIN")
-                .requestMatchers("/api/dashboard/summary", "/api/dashboard/low-stock", "/api/cashiers/**").hasRole("ADMIN")
+                .requestMatchers("/api/dashboard/summary", "/api/dashboard/low-stock", "/api/cashiers/**", "/api/analytics/**").hasRole("ADMIN")
                 .anyRequest().authenticated())
             .exceptionHandling(e -> e
                 .authenticationEntryPoint((req, res, ex) -> writeError(res, 401, "Please log in to continue"))
@@ -65,7 +65,12 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource(@Value("${app.cors.allowed-origins:http://localhost:5173,http://127.0.0.1:5173}") String origins) {
         CorsConfiguration cfg = new CorsConfiguration();
-        cfg.setAllowedOriginPatterns(List.of("*"));
+            cfg.setAllowedOrigins(
+        Arrays.stream(origins.split(","))
+            .map(String::trim)
+            .filter(origin -> !origin.isEmpty())
+            .toList()
+        );
         cfg.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
         cfg.setAllowedHeaders(List.of("*"));
         cfg.setAllowCredentials(true);

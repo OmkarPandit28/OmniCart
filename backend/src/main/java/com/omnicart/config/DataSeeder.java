@@ -38,34 +38,34 @@ public class DataSeeder implements CommandLineRunner {
     @Override
     @Transactional
     public void run(String... args) {
-        // 1. Owner: Harsh Patel (Owner is not an employee, so employeeId is null)
+        // 1. Owner:" " (Owner is not an employee, so employeeId is null)
         User owner = users.findByEmailIgnoreCase("admin@omnicart.local").orElseGet(() -> {
             User u = new User();
-            u.setName("Harsh Patel");
+            u.setName("Omkar Pandit");
             u.setEmail("admin@omnicart.local");
             u.setPasswordHash(encoder.encode("Admin@123"));
             u.setRole(Role.ADMIN);
             return users.save(u);
         });
-        if (!"Harsh Patel".equals(owner.getName()) || owner.getEmployeeId() != null) {
-            owner.setName("Harsh Patel");
+        if (!"Omkar Pandit".equals(owner.getName()) || owner.getEmployeeId() != null) {
+            owner.setName("Omkar Pandit");
             owner.setEmployeeId(null);
             owner = users.save(owner);
         }
 
-        // 2. Cashier 1: Omkar
-        User omkar = users.findByEmailIgnoreCase("omkar@gmail.com").orElseGet(() -> {
+        // 2. Cashier 1: Harsh
+        User harsh = users.findByEmailIgnoreCase("harsh@gmail.com").orElseGet(() -> {
             User u = new User();
-            u.setName("Omkar");
-            u.setEmail("omkar@gmail.com");
+            u.setName("Harsh");
+            u.setEmail("harsh@gmail.com");
             u.setPasswordHash(encoder.encode("1234"));
             u.setRole(Role.STAFF);
             u.setEmployeeId("EMP-001");
             return users.save(u);
         });
-        if (omkar.getEmployeeId() == null) {
-            omkar.setEmployeeId("EMP-001");
-            omkar = users.save(omkar);
+        if (harsh.getEmployeeId() == null) {
+            harsh.setEmployeeId("EMP-001");
+            harsh = users.save(harsh);
         }
 
         // 3. Cashier 2: Ansh
@@ -169,28 +169,28 @@ public class DataSeeder implements CommandLineRunner {
             sampleSale(legacyStaff, "HOU-001", 1, "PER-001", 2);
         }
 
-        // Seed 6 realistic demo sales for Omkar (without deducting stock)
-        seedHistoricalSale(omkar, "INV-20261020-00101", LocalDateTime.now().minusDays(5).withHour(10).withMinute(15),
+        // Seed 6 realistic demo sales for Harsh (without deducting stock)
+        seedHistoricalSale(harsh, "INV-20261020-00101", LocalDateTime.now().minusDays(5).withHour(10).withMinute(15),
                 PaymentMethod.CASH, new BigDecimal("800.00"), new BigDecimal("54.00"),
                 "GRO-001", 1, "GRO-006", 2); // 650 + 96 = 746
 
-        seedHistoricalSale(omkar, "INV-20261021-00102", LocalDateTime.now().minusDays(4).withHour(14).withMinute(30),
+        seedHistoricalSale(harsh, "INV-20261021-00102", LocalDateTime.now().minusDays(4).withHour(14).withMinute(30),
                 PaymentMethod.UPI, null, null,
                 "PKG-001", 2, "PKG-002", 3, "PKG-007", 1); // 160 + 168 + 135 = 463
 
-        seedHistoricalSale(omkar, "INV-20261022-00103", LocalDateTime.now().minusDays(3).withHour(16).withMinute(45),
+        seedHistoricalSale(harsh, "INV-20261022-00103", LocalDateTime.now().minusDays(3).withHour(16).withMinute(45),
                 PaymentMethod.CARD, null, null,
                 "STA-001", 3, "STA-002", 1, "STA-005", 2); // 180 + 50 + 90 = 320
 
-        seedHistoricalSale(omkar, "INV-20261023-00104", LocalDateTime.now().minusDays(2).withHour(11).withMinute(20),
+        seedHistoricalSale(harsh, "INV-20261023-00104", LocalDateTime.now().minusDays(2).withHour(11).withMinute(20),
                 PaymentMethod.CASH, new BigDecimal("350.00"), new BigDecimal("22.00"),
                 "HOU-001", 2, "HOU-004", 1); // 198 + 130 = 328
 
-        seedHistoricalSale(omkar, "INV-20261024-00105", LocalDateTime.now().minusDays(1).withHour(15).withMinute(10),
+        seedHistoricalSale(harsh, "INV-20261024-00105", LocalDateTime.now().minusDays(1).withHour(15).withMinute(10),
                 PaymentMethod.UPI, null, null,
                 "PER-001", 1, "PER-002", 2, "PER-008", 2); // 140 + 230 + 100 = 470
 
-        seedHistoricalSale(omkar, "INV-20261025-00106", LocalDateTime.now().minusHours(4),
+        seedHistoricalSale(harsh, "INV-20261025-00106", LocalDateTime.now().minusHours(4),
                 PaymentMethod.CARD, null, null,
                 "GRO-005", 2, "GRO-009", 1); // 290 + 135 = 425
 
@@ -219,7 +219,7 @@ public class DataSeeder implements CommandLineRunner {
                 PaymentMethod.CARD, null, null,
                 "GRO-010", 2, "GRO-011", 2, "PKG-008", 2); // 120 + 90 + 100 = 310
 
-        log.info("OmniCart data ready (Owner: Harsh Patel / Cashiers: Omkar, Ansh | 50 Products)");
+        log.info("OmniCart data ready (Owner: Omkar Pandit / Cashiers: Harsh, Ansh | 50 Products)");
     }
 
     private User seedUser(String name, String email, String password, Role role, String employeeId) {
